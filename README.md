@@ -102,6 +102,18 @@ make figures paper
   To compile the distributed archive by hand, extract it to an empty
   directory and compile `main.tex` until references settle.
 
+For a byte comparison with this release, use the pinned Python packages
+and Tectonic 0.17.0 with the same TeX resources. The two steps use
+different timestamp settings. ReportLab's invariant mode sets the
+figure timestamps unless `SOURCE_DATE_EPOCH` overrides them. Set the
+release date only for the document build.
+
+```sh
+env -u SOURCE_DATE_EPOCH make figures
+SOURCE_DATE_EPOCH=1797033600 make paper TEX_FLAGS="--engine tectonic"
+git diff --exit-code -- paper/ output/
+```
+
 ## Scope
 
 [Stanford version 17](https://purl.stanford.edu/qh001qt3946/version/17)
