@@ -18,6 +18,7 @@
 \renewcommand{\topfraction}{0.90}
 \renewcommand{\bottomfraction}{0.85}
 \renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.80}
 \widowpenalty=9000
 \clubpenalty=9000
 \raggedbottom
@@ -68,9 +69,18 @@ of the observation, retrieval status and physical assumptions. This
 separates guarantees for one realized history from probability
 statements over repeated designs or future histories.
 
+Distance to the sample set also governs worst-case quadrature in
+broader smoothness classes \cite{krieg}. Sensor scheduling with
+intermittent observations has been studied for dynamical systems
+with lossy communications \cite{hmedi}. Here the unknown is an
+entire bounded-change history and the loss is the range of its
+integral. This gives an explicit gap cost, including both unobserved
+edges, and a way to value one more successful exposure.
+
 \input{theory}
 \input{experiment}
 \input{evidence}
 \input{findings}
+\clearpage
 \input{references}
 \end{document}
