@@ -1,0 +1,9 @@
+{
+  "snapshots": {"hours": 12, "points": [[1,2,2],[4,5,5],[9,1,1]], "target": 1000000},
+  "peak_only": {"hours": 12, "points": [[1,2,2],[4,5,5],[9,1,1]], "cap": 6},
+  "slope_only": {"hours": 12, "points": [[1,2,2],[4,5,5],[9,1,1]], "slope": 2, "target": 36},
+  "slope_and_peak": {"hours": 12, "points": [[1,2,2],[4,5,5],[9,1,1]], "slope": 2, "cap": 6},
+  "interval_reports": {"hours": 12, "points": [[1,1,3],[4,4,6],[9,0,2]], "slope": 2},
+  "overlap": {"hours": 12, "points": [[1,2,2],[4,5,5],[9,1,1]], "windows": [[0,7,14,14],[4,12,18,18]], "target": 26},
+  "gap": {"hours": 12, "points": [[1,2,2],[4,5,5],[9,1,1]], "windows": [[0,4,14,14],[7,12,18,18]], "target": 1000000}
+}
