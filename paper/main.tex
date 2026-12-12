@@ -1,0 +1,76 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.03in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Sharp bounds on cumulative methane emissions between remote observations},pdfauthor={}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\newcommand{\kg}{\mathrm{kg}}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+\setlength{\textfloatsep}{13pt plus 2pt minus 3pt}
+\setlength{\floatsep}{12pt plus 2pt minus 3pt}
+\setlength{\intextsep}{12pt plus 2pt minus 3pt}
+\setlength{\parindent}{1.25em}
+\renewcommand{\topfraction}{0.90}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.08}
+\widowpenalty=9000
+\clubpenalty=9000
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Sharp bounds on cumulative methane emissions\\[3pt]
+between remote observations\par}
+\end{center}
+\begin{abstract}
+A remote reading can identify an emission rate while leaving the
+cumulative mass arbitrarily uncertain. We characterize the attainable
+totals for nonnegative histories given snapshots or overlapping exposure
+integrals. With finitely many snapshots and a peak restriction alone, every mass
+from zero to peak times duration remains possible. A supported
+rate-of-change limit gives sharp polygonal witnesses. We derive a causal
+minimax scheduling rule with failed retrievals and separate the widths
+due to timing, missing retrievals and detector error. At 12 attempts
+in a 60-cell simulation, adapting to independent outages reduced mean
+width from 503 to 413 kg. The same rule widened intervals under clustered
+outages. Modeling that dependence reduced mean width from 510 to 444 kg
+relative to uniform sampling. On 186 held-out metered quarter-hours, a historical change limit failed on eight. Twelve uniform visits
+exposed five of those violations.
+These are controlled-release replays and simulations. They do not establish
+a hard rate limit or statistical coverage at operating facilities.
+\end{abstract}
+
+\section{The question between overpasses}
+A rate in kg/h is not a mass in kg. Even perfect readings at the
+beginning and end of an interval may miss the event that dominates
+its total. Conversely, repeated team analyses of the same image may
+better describe measurement disagreement without adding a single time
+point. These failures require different monitoring decisions.
+
+Intermittency, weather and detection thresholds all affect methane
+surveys \cite{jacob,schissel}. Controlled evaluations establish
+detection and rate-estimation performance under particular conditions
+\cite{sherwin21,sherwin22,reuland}. Continuous monitors can inform
+event durations under statistical models \cite{daniels}. We ask a
+complementary question. Given a stated observation operator, which
+totals are \emph{still possible} without a probability model for the
+history? We then ask what probability assumptions buy in narrower
+intervals and how to choose the next visit.
+
+We use classical extension and difference-constraint arguments to
+produce auditable histories, then derive an adaptive rule for a
+specific loss, the width of the identified set. We specify the time support
+of the observation, retrieval status and physical assumptions. This
+separates guarantees for one realized history from probability
+statements over repeated designs or future histories.
+
+\input{theory}
+\input{experiment}
+\input{evidence}
+\input{findings}
+\input{references}
+\end{document}

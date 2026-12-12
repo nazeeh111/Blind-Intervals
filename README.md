@@ -1,33 +1,115 @@
 # Blind Intervals
 
-**How much methane could have escaped between observations?** This repository
-constructs the smallest and largest cumulative emissions compatible with a
-specified measurement model. All examples are archived observations or
-simulations. No new releases or sensing are required.
+**What cumulative methane mass is still possible between observations?**
+This study gives sharp bounds, constructs the histories that attain them,
+and chooses the next visit when retrievals can fail. It uses archived
+controlled releases and simulations only.
 
-## Reconstruct the same observations
+[Read the paper](output/pdf/methane-bounds.pdf) · [LaTeX bundle](output/source.tar.gz) · [Monitoring policy](docs/policy.md) · [Data and access audit](docs/data.md) · [Results guide](docs/results.md)
 
-With Python 3.11 or later, run from this directory
+![Identical snapshots, different compatible cumulative masses](docs/envelopes.png)
+
+## What the measurements establish
+
+Three exact readings of 2, 5 and 1 kg/h at hours 1, 4 and 9 of a 12-hour
+horizon illustrate the effect of each assumption.
+
+| Rate class | Smallest mass (kg) | Largest mass (kg) |
+|---|---:|---:|
+| Nonnegative integrable | 0 | Unbounded |
+| Peak of 6 kg/h | 0 | 72 |
+| Change limited to 2 kg/h² | 14.875 | 54.375 |
+| Both limits | 14.875 | 52 |
+
+The first two rows allow point overrides. Under continuity alone, zero is
+an unattained infimum here and there is still no finite upper bound. A
+time-averaged rate instead determines mass over its known exposure.
+[Theorem 1](paper/theory.tex) handles overlapping exposures exactly.
+The assumed limits in this example are illustrative.
+
+## Reconstruct the extremal histories
+
+From this directory with Python 3.11 or later, no package installation is
+needed for the exact solver.
 
 ```sh
 python3 -m blindintervals.reconstruct examples.json work/replay.json
-diff -u results/histories.json work/replay.json
-python3 -m unittest discover -s tests -v
+cmp results/histories.json work/replay.json
+python3 -m unittest discover -s tests -p 'test_certificates.py'
 ```
 
-The certificate engine uses only the standard library. Times are hours, rates
-kg CH4/h, masses kg CH4, slopes kg CH4/h². Rational strings in the JSON retain
-exact values. A null upper witness means arbitrarily large compatible mass.
+[Input cases](examples.json) use `[time, low, high]` point bands in hours
+and kg/h. Exposure bands `[start, end, low_mass, high_mass]` use kg.
+Numbers can be decimals or rational strings. Set an upper entry to
+`null` for no finite upper value. [Output witnesses](results/histories.json)
+are piecewise linear knots or cell rates with explicit point overrides.
+An absent upper witness means unbounded mass. Inconsistency raises
+`Infeasible`. Point bands plus a slope and window masses without a slope
+are separate solver families. Joint exposure and continuous-slope inversion
+is outside this implementation.
 
-Three exact readings at hours 1, 4 and 9 are 2, 5 and 1 kg/h. Over 12 hours,
-the unrestricted class allows any nonnegative total. A peak of 6 kg/h alone
-leaves [0, 72] kg. A slope bound of 2 kg/h² alone gives [14.875, 54.375] kg.
-These limits illustrate assumptions and do not certify a physical site.
+## What changes the monitoring choice
 
-- [Examples](examples.json) use point triples `[time, low, high]` and
-  window quadruples `[start, end, low_mass, high_mass]`.
-- [Certificates](results/histories.json) include extremal polygons or
-  cell rates and point overrides, plus selected interior or unbounded targets.
-- [Solver](blindintervals/certificates.py) accepts overlapping windows in the
-  integrable class and interval reports in the Lipschitz class. Conflicts
-  raise `Infeasible` and never become zero-width answers.
+For twelve attempts on the 60-cell synthetic day, the expected worst-case
+width at 70% independent retrieval success is 852 kg for uniform visits
+and 744 kg for the adaptive policy. With clustered outages, the simple
+retry rule can perform worse than uniform. A rule that updates the
+probability of a poor weather block reduces the mean width in that
+simulation from 510 to 444 kg. These are different objectives and
+models. The [policy guide](docs/policy.md) gives assumptions and runnable
+examples for both.
+
+The archive test holds out 186 complete Arizona quarter-hours from
+November 2022. With half the cells observed, central blackouts leave
+81.37 kg of mean feasible width versus 12.03 kg when spread out.
+False exclusions were 6 and 7, respectively, including contradictions
+with a historical change limit. No claim of operating-site coverage or
+satellite scheduling performance follows from these masks.
+
+## Reproduce the study
+
+Use Python 3.12, Node.js 24 and Make for the full replay. Run inside an
+isolated environment. The free-standing paper needs only a LaTeX engine.
+
+```sh
+python3.12 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+make test check
+make synthetic
+make fetch
+make replay
+make figures paper
+```
+
+- `make test` compares serialized histories to the frozen examples, checks
+  numerical solvers against exhaustive small problems and tests policy
+  causality. The archive integration tests run when the local inputs exist.
+- `make synthetic` writes only to `work/synthetic`. No network or archive
+  is needed. `make check` checks the shipped aggregates offline.
+- `make fetch` retrieves pinned public measurements into ignored
+  `work/raw`. GitHub blob IDs and Stanford SHA-256 hashes must match.
+  `make fetch-github FETCH_FLAGS=--github-cli` is an alternative for the
+  GitHub portion. See [archive instructions](docs/data.md) if Stanford
+  changes versions or a download is unavailable. `make study` runs the
+  GitHub-only study without waiting for Stanford.
+- `make replay` checks original inputs, reconstructs the series from the
+  raw files and compares all regenerated result files in `work/replay`
+  with [the committed outputs](results). Default inputs are project-local.
+- `make paper` rebuilds the source archive and compiles its contents in
+  a fresh directory with pdfLaTeX or Tectonic. To use cached Tectonic
+  resources, pass `TEX_FLAGS="--engine tectonic --offline"`.
+  To compile the distributed archive by hand, extract it to an empty
+  directory and compile `main.tex` until references settle.
+
+## Scope
+
+[Stanford version 17](https://purl.stanford.edu/qh001qt3946/version/17)
+includes the ground records and scoring notebooks. The deposit omits
+the team submission files. We check four published example releases,
+reconcile the paper's reported counts, and analyze two earlier trials
+with response rows. A true miss, a verified blank and an unavailable
+retrieval carry different information. Missing rows never become
+negative calls. The public repository contains analysis, small
+illustrative inputs, aggregate outputs and the paper. It excludes the
+measurement archives, private working material and review records.

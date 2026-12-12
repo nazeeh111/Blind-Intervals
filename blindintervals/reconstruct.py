@@ -1,9 +1,8 @@
 """Regenerate both extremal curves from one frozen set of observations."""
 import argparse
 import json
-from fractions import Fraction as F
 from pathlib import Path
-from .certificates import Linear, Steps, lipschitz, windows
+from .certificates import Linear, Steps, lipschitz, windows, number
 
 
 def packed(trace):
@@ -25,11 +24,7 @@ def solve(case):
                          points=case["points"], cap=case.get("cap"))
     answer = {"lower": packed(bounds.lower), "upper": packed(bounds.upper)}
     if "target" in case:
-        if "slope" not in case:
-            trace = windows(case["hours"], case.get("windows", []), points=case["points"],
-                            cap=case.get("cap"), target=case["target"]).lower
-        else:
-            trace = bounds.witness(case["target"])
+        trace = bounds.witness(case["target"])
         answer["target"] = packed(trace)
     return answer
 
@@ -37,43 +32,43 @@ def solve(case):
 def verify(case, item):
     """Read a serialized rate as an independent piecewise trace and audit it."""
     if "knots" in item:
-        knots = [(F(t), F(y)) for t, y in item["knots"]]
+        knots = [(number(t), number(y)) for t, y in item["knots"]]
         trace = Linear(tuple(knots))
         edges, rates = zip(*knots)
-        if any(abs(y-z) > F(case["slope"])*(b-a)
+        if any(abs(y-z) > number(case["slope"])*(b-a)
                for (a, y), (b, z) in zip(knots, knots[1:])):
             raise ValueError("rate of change")
     else:
         if "slope" in case:
             raise ValueError("wrong witness family")
-        edges = tuple(map(F, item["edges"]))
-        rates = tuple(map(F, item["rates"]))
+        edges = tuple(map(number, item["edges"]))
+        rates = tuple(map(number, item["rates"]))
         if len(rates) != len(edges)-1:
             raise ValueError("bad cell count")
-        trace = Steps(edges, rates, tuple((F(t), F(y)) for t, y in item["overrides"]))
-        if {t for t, _ in trace.overrides} != {F(p[0]) for p in case["points"]}:
+        trace = Steps(edges, rates, tuple((number(t), number(y)) for t, y in item["overrides"]))
+        if {t for t, _ in trace.overrides} != {number(p[0]) for p in case["points"]}:
             raise ValueError("wrong point overrides")
         rates = rates + tuple(y for _, y in trace.overrides)
-    if (edges[0] != 0 or edges[-1] != F(case["hours"]) or
+    if (edges[0] != 0 or edges[-1] != number(case["hours"]) or
             any(b <= a for a, b in zip(edges, edges[1:]))):
         raise ValueError("time grid")
-    if min(rates) < 0 or ("cap" in case and max(rates) > F(case["cap"])):
+    if min(rates) < 0 or (case.get("cap") is not None and max(rates) > number(case["cap"])):
         raise ValueError("rate outside limits")
     for t, a, b in case["points"]:
         r = trace.at(t)
-        if r < F(a) or (b is not None and r > F(b)):
+        if r < number(a) or (b is not None and r > number(b)):
             raise ValueError(f"observation at {t}")
     for s, t, a, b in case.get("windows", []):
         m = trace.mass(s, t)
-        if m < F(a) or (b is not None and m > F(b)):
+        if m < number(a) or (b is not None and m > number(b)):
             raise ValueError("window mass")
-    if trace.total != F(item["kg"]):
+    if trace.total != number(item["kg"]):
         raise ValueError("mass")
     return trace.total
 
 
 def generate(src, dst):
-    cases = json.loads(Path(src).read_text())
+    cases = json.loads(Path(src).read_text(), parse_float=str)
     answers = {k: solve(v) for k, v in cases.items()}
     out = Path(dst)
     out.parent.mkdir(exist_ok=True, parents=True)
@@ -81,7 +76,7 @@ def generate(src, dst):
     for k, traces in json.loads(out.read_text()).items():
         totals = {side: (None if h is None else str(verify(cases[k], h)))
                   for side, h in traces.items()}
-        if "target" in cases[k] and F(totals["target"]) != F(cases[k]["target"]):
+        if "target" in cases[k] and number(totals["target"]) != number(cases[k]["target"]):
             raise ValueError("requested mass")
         print(k, totals)
 

@@ -1,0 +1,389 @@
+{
+  "published_counts": {
+    "analyst_filtered": 488,
+    "blanks": 265,
+    "event_acquisition_difference": -0.062197465971050914,
+    "fn": 443,
+    "fp": 71,
+    "imaged_blank": 233,
+    "imaged_release": 393,
+    "positive_unquantified": 7,
+    "protocol_filtered": 21,
+    "releases": 481,
+    "response_fpr": 0.11488673139158576,
+    "response_tpr": 0.6086572438162544,
+    "responses": 2259,
+    "tn": 547,
+    "tp": 689,
+    "valid": 1750
+  },
+  "satellite_2021": {
+    "all_events": 19,
+    "attempt_rows": 49,
+    "blank_events": 1,
+    "blank_response_fpr": 0.0,
+    "counts": {
+      "FN": 4,
+      "FR": 6,
+      "NT": 4,
+      "TN": 3,
+      "TP": 32
+    },
+    "events_any_fp": 0,
+    "events_any_tp": 14,
+    "events_mixed": 3,
+    "nd_sensitivity": [
+      {
+        "guaranteed_conflicts_if_bands_hold": 4,
+        "nominal_conflicts": 4,
+        "possible_conflicts": 4,
+        "scored": 7,
+        "threshold": 0
+      },
+      {
+        "guaranteed_conflicts_if_bands_hold": 4,
+        "nominal_conflicts": 4,
+        "possible_conflicts": 4,
+        "scored": 7,
+        "threshold": 100
+      },
+      {
+        "guaranteed_conflicts_if_bands_hold": 4,
+        "nominal_conflicts": 4,
+        "possible_conflicts": 4,
+        "scored": 7,
+        "threshold": 500
+      },
+      {
+        "guaranteed_conflicts_if_bands_hold": 4,
+        "nominal_conflicts": 4,
+        "possible_conflicts": 4,
+        "scored": 7,
+        "threshold": 1000
+      }
+    ],
+    "per_instrument": {
+      "GHGSat C2": {
+        "NT": 2,
+        "TP": 3
+      },
+      "Landsat 8": {
+        "FR": 1,
+        "TP": 5
+      },
+      "PRISMA": {
+        "NT": 2,
+        "TP": 6
+      },
+      "Sentinel-2": {
+        "FN": 4,
+        "FR": 5,
+        "TN": 3,
+        "TP": 16
+      },
+      "WV3": {
+        "TP": 2
+      }
+    },
+    "positive_events": 14,
+    "positive_mae": 1224.8139501937499,
+    "positive_mape": 0.3466752522623553,
+    "quant_n": 32,
+    "release_event_equal_tpr": 0.9285714285714286,
+    "release_response_tpr": 0.8888888888888888,
+    "satellite_day_sensitivity": {
+      "any_positive": 14,
+      "blanks": 1,
+      "equal_group_tpr": 0.9285714285714286,
+      "groups": 15,
+      "mixed": 3,
+      "multiple_times": 0,
+      "positive": 14
+    },
+    "tpr_day_resample_90": [
+      0.7893939393939394,
+      0.9743589743589743
+    ],
+    "tpr_resamples_without_release": 0,
+    "valid": 39,
+    "valid_days": 12,
+    "valid_events": 15
+  },
+  "satellite_2022": {
+    "all_events": 78,
+    "attempt_rows": 208,
+    "blank_events": 13,
+    "blank_response_fpr": 0.0,
+    "counts": {
+      "FN": 43,
+      "TN": 28,
+      "TP": 44,
+      "qc_IM": 1,
+      "qc_NT": 12,
+      "qc_OE": 5,
+      "qc_SE": 16,
+      "qc_SEA": 56,
+      "response_unknown": 3
+    },
+    "events_any_fp": 0,
+    "events_any_tp": 23,
+    "events_mixed": 14,
+    "nd_sensitivity": [
+      {
+        "guaranteed_conflicts_if_bands_hold": 43,
+        "nominal_conflicts": 43,
+        "possible_conflicts": 43,
+        "scored": 71,
+        "threshold": 0
+      },
+      {
+        "guaranteed_conflicts_if_bands_hold": 32,
+        "nominal_conflicts": 32,
+        "possible_conflicts": 32,
+        "scored": 71,
+        "threshold": 100
+      },
+      {
+        "guaranteed_conflicts_if_bands_hold": 30,
+        "nominal_conflicts": 30,
+        "possible_conflicts": 30,
+        "scored": 71,
+        "threshold": 500
+      },
+      {
+        "guaranteed_conflicts_if_bands_hold": 16,
+        "nominal_conflicts": 20,
+        "possible_conflicts": 24,
+        "scored": 71,
+        "threshold": 1000
+      }
+    ],
+    "per_instrument": {
+      "EnMap": {
+        "FN": 1,
+        "TN": 7,
+        "TP": 3,
+        "qc_SE": 9
+      },
+      "GF5": {
+        "TP": 3,
+        "qc_SEA": 3
+      },
+      "GHGSat C": {
+        "TN": 1,
+        "TP": 1,
+        "qc_IM": 1,
+        "qc_NT": 4,
+        "qc_OE": 3,
+        "qc_SEA": 2
+      },
+      "HJ2B": {
+        "TN": 2
+      },
+      "LandSat": {
+        "FN": 16,
+        "TN": 6,
+        "TP": 2,
+        "qc_SE": 4,
+        "qc_SEA": 8
+      },
+      "PRISMA": {
+        "FN": 5,
+        "TN": 7,
+        "TP": 4,
+        "qc_NT": 8,
+        "qc_SE": 3,
+        "qc_SEA": 12,
+        "response_unknown": 1
+      },
+      "Sentinel-2": {
+        "FN": 14,
+        "TN": 5,
+        "TP": 11,
+        "qc_SEA": 10
+      },
+      "WorldView 3": {
+        "FN": 7,
+        "TP": 17,
+        "qc_OE": 2,
+        "qc_SEA": 12,
+        "response_unknown": 2
+      },
+      "ZY1": {
+        "TP": 3,
+        "qc_SEA": 9
+      }
+    },
+    "positive_events": 33,
+    "positive_mae": 577.313545752439,
+    "positive_mape": 0.5918635066870539,
+    "quant_n": 41,
+    "release_event_equal_tpr": 0.5075757575757576,
+    "release_response_tpr": 0.5057471264367817,
+    "satellite_day_sensitivity": {
+      "any_positive": 18,
+      "blanks": 11,
+      "equal_group_tpr": 0.5046666666666666,
+      "groups": 36,
+      "mixed": 12,
+      "multiple_times": 9,
+      "positive": 25
+    },
+    "tpr_day_resample_90": [
+      0.3902317073170732,
+      0.61
+    ],
+    "tpr_resamples_without_release": 0,
+    "valid": 115,
+    "valid_days": 27,
+    "valid_events": 46
+  },
+  "satellite_2022_direct_ch4": {
+    "all_events": 78,
+    "attempt_rows": 208,
+    "blank_events": 3,
+    "blank_response_fpr": 0.0,
+    "counts": {
+      "FN": 43,
+      "TN": 7,
+      "TP": 44,
+      "qc_IM": 1,
+      "qc_NT": 12,
+      "qc_OE": 5,
+      "qc_SE": 16,
+      "qc_SEA": 56,
+      "response_unknown": 3,
+      "truth_unknown": 21
+    },
+    "events_any_fp": 0,
+    "events_any_tp": 23,
+    "events_mixed": 14,
+    "nd_sensitivity": [
+      {
+        "guaranteed_conflicts_if_bands_hold": 43,
+        "nominal_conflicts": 43,
+        "possible_conflicts": 43,
+        "scored": 50,
+        "threshold": 0
+      },
+      {
+        "guaranteed_conflicts_if_bands_hold": 32,
+        "nominal_conflicts": 32,
+        "possible_conflicts": 32,
+        "scored": 50,
+        "threshold": 100
+      },
+      {
+        "guaranteed_conflicts_if_bands_hold": 30,
+        "nominal_conflicts": 30,
+        "possible_conflicts": 30,
+        "scored": 50,
+        "threshold": 500
+      },
+      {
+        "guaranteed_conflicts_if_bands_hold": 16,
+        "nominal_conflicts": 20,
+        "possible_conflicts": 24,
+        "scored": 50,
+        "threshold": 1000
+      }
+    ],
+    "per_instrument": {
+      "EnMap": {
+        "FN": 1,
+        "TP": 3,
+        "qc_SE": 9,
+        "truth_unknown": 7
+      },
+      "GF5": {
+        "TP": 3,
+        "qc_SEA": 3
+      },
+      "GHGSat C": {
+        "TN": 1,
+        "TP": 1,
+        "qc_IM": 1,
+        "qc_NT": 4,
+        "qc_OE": 3,
+        "qc_SEA": 2
+      },
+      "HJ2B": {
+        "truth_unknown": 2
+      },
+      "LandSat": {
+        "FN": 16,
+        "TN": 6,
+        "TP": 2,
+        "qc_SE": 4,
+        "qc_SEA": 8
+      },
+      "PRISMA": {
+        "FN": 5,
+        "TP": 4,
+        "qc_NT": 8,
+        "qc_SE": 3,
+        "qc_SEA": 12,
+        "response_unknown": 1,
+        "truth_unknown": 7
+      },
+      "Sentinel-2": {
+        "FN": 14,
+        "TP": 11,
+        "qc_SEA": 10,
+        "truth_unknown": 5
+      },
+      "WorldView 3": {
+        "FN": 7,
+        "TP": 17,
+        "qc_OE": 2,
+        "qc_SEA": 12,
+        "response_unknown": 2
+      },
+      "ZY1": {
+        "TP": 3,
+        "qc_SEA": 9
+      }
+    },
+    "positive_events": 33,
+    "positive_mae": 577.313545752439,
+    "positive_mape": 0.5918635066870539,
+    "quant_n": 41,
+    "release_event_equal_tpr": 0.5075757575757576,
+    "release_response_tpr": 0.5057471264367817,
+    "satellite_day_sensitivity": {
+      "any_positive": 18,
+      "blanks": 3,
+      "equal_group_tpr": 0.5046666666666666,
+      "groups": 28,
+      "mixed": 12,
+      "multiple_times": 7,
+      "positive": 25
+    },
+    "tpr_day_resample_90": [
+      0.38745833333333335,
+      0.6067415730337079
+    ],
+    "tpr_resamples_without_release": 0,
+    "valid": 94,
+    "valid_days": 20,
+    "valid_events": 36
+  },
+  "transfer_2021_to_2022": {
+    "band": {
+      "calibration_events": 15,
+      "coverage": 0.9777777777777777,
+      "excluded": 1,
+      "heldout_events": 45,
+      "radius": 5327.158853,
+      "rank": 15
+    },
+    "nominal": {
+      "calibration_events": 15,
+      "coverage": 0.9777777777777777,
+      "excluded": 1,
+      "heldout_events": 45,
+      "radius": 5024.14973,
+      "rank": 15
+    }
+  }
+}

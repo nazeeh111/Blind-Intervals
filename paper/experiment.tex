@@ -1,0 +1,162 @@
+\section{Separating detector and temporal uncertainty}
+
+At a scheduled opportunity record tasking, acquisition, quality control,
+detection call, reported value and reference status separately. A
+filtered image supplies no valid call. A feasible negative on a
+positive release is a miss. A positive call on a verified blank is a
+false positive. A positive call without a rate can score detection but
+cannot directly anchor mass. An absent row supplies no evidence that an
+attempt returned a negative. Unless a hard threshold with no misses
+above it is independently established, a nondetection supplies no
+deterministic upper bound. Under possible false positives a detection
+alone supplies no positive lower bound either.
+
+\paragraph{A deterministic alternative for bounded numbers of faults.}
+Suppose external evidence permits at most $f$ detection bands and
+$g$ negative-call bands to be wrong. Start with the available reports.
+For each choice of up to $f$ and $g$ deletions of the respective types,
+compute the sharp interval under the remaining bands. The identified
+set is the \emph{union} of the nonempty intervals. Any feasible history
+belongs to the branch deleting its violated bands, and a history on any
+branch violates at most those deleted. Dropping extra bands cannot remove
+a history, so it suffices to enumerate maximal allowed deletions. The
+result can be disconnected. On a three-hour horizon with constant rate,
+two reports of 2 and 8 kg/h and at most one faulty report permit exactly
+$\{6,24\}$ kg. The midpoint 15 kg is impossible. This finite enumeration
+is for small records with justified fault budgets. A measured miss
+fraction alone supplies no such budget.
+
+\paragraph{Three counterfactual widths.}
+For a fixed realized schedule and a fixed history class, let $I_0$ use
+the exact truth at all attempted times, $I_1$ use it only at successful
+retrievals, and $I_2$ use the actual report bands at those retrievals.
+When the physical premise holds and every observed band covers its true
+rate, these identified sets are nested. Writing $|I|$ for width gives
+\begin{equation}
+ |I_2|=\underbrace{|I_0|}_{\mbox{\footnotesize timing}}+
+ \underbrace{(|I_1|-|I_0|)}_{\mbox{\footnotesize retrieval loss}}+
+ \underbrace{(|I_2|-|I_1|)}_{\mbox{\footnotesize detector error allowance}}.
+ \label{eq:split}
+\end{equation}
+All terms are nonnegative. This decomposition is retrospective. It
+requires a reference, conditions on the chosen schedule and does not
+assign independent variance components. For an adaptive schedule we
+freeze the visits actually made. Rerunning the policy with truthful
+reports would change the question. We condition the attribution denominator on the two premises
+and report its size.
+
+\paragraph{Probabilistic reports.}
+For a numeric detection take the reported rate as a center $z$. For a
+valid negative use $z=0$ as a score center only. Missing slots impose
+no constraint. In calibration history $g$ let $S_g$ be the maximum of
+$|z_j-x_j|$ over eligible slots, zero if none. For $m$ calibration
+histories and error level $\alpha$, take order statistic
+\[
+ r=S_{(\lceil(m+1)(1-\alpha)\rceil)}
+ \quad\mbox{\footnotesize with an extra value }+\infty .
+\]
+Use $[\max(0,z-r),z+r]$ at each valid slot. Under exchangeability of
+whole calibration and future histories, the rank of the future score
+with randomized tie breaking is uniform. Ties without randomization
+only increase coverage. Thus all those bands cover simultaneously with
+probability at least $1-\alpha$ \cite{conformal}. No independence
+within a history is required. A maximum over all candidate slots also
+protects any selected subset of the same potential outcomes. A separate
+variant recalibrates over just the slots selected by a fixed policy
+and budget. This can narrow bands, but switching policies after
+calibration loses that argument. Both guarantees concern a fresh history,
+marginal over calibration. Neither certifies a realized conditional
+probability. Only if the physical class also holds does simultaneous
+coverage carry over to mass. If the class fails with probability at most
+$\beta$, a union bound gives mass coverage at least $1-\alpha-\beta$.
+For another simultaneous construction, budget per-attempt error
+probabilities with sum at most $\alpha$. Their bounds must remain valid
+under the selection rule, for example conditionally on the past.
+
+\section{Study design and comparators}\label{sec:exp}
+Each history has 60 equally long cells. We compare 4, 8, 12, 16, 20 and
+24 attempted measurements, each costing one unit even if unsuccessful.
+For uniform sampling we choose cell $\lfloor (j+1/2)N/k\rfloor$,
+$j=0,\ldots,k-1$. Random sampling draws $k$ distinct cells uniformly.
+Stratification draws one random cell per consecutive group bounded by
+$\lfloor jN/k\rfloor$. A trigger rule uses the middle cell of each such
+group unless the previous visit failed or reported a rate at least
+$C/4$, in which case it uses the first cell. The adaptive rule uses
+\eqref{eq:bell} with $r=0$, $p=1$ for perfect data and $p=0.7$
+otherwise. The weather rule uses the six-cell block model and the
+same budget. No rule can revisit a past slot. We compare paired
+schedules on common potential reports. A separate blackout test
+withholds the middle 30 cells and compares with withholding every
+other cell.
+
+\paragraph{Statistical baselines.}
+We set nominal coverage to 90\%. For $m$ successful readings the
+expansion estimate $T\bar z$ equals detected fraction times mean
+detected rate times $T$ when negatives have zero center. This is a
+deliberately simple persistence estimator. We compare a Gaussian
+interval with half-width $1.645\,T s_z/\sqrt m$ (an estimated-variance
+analogue of the sampling calculation in \cite{jacob}), and a percentile
+bootstrap of the mean with 399 resamples of the $m$ valid readings.
+We use common multinomial weights by $m$ and clip the Gaussian lower
+end at zero. Neither construction corrects for correlated detections,
+informative censoring or adaptive selection. For $m<2$ these two
+methods fall back to $[0,CT]$. For a simple random sample of exact
+values bounded by $C$, with either perfect or independent, identically
+distributed retrievals, the retained set given $m$ is still uniform.
+The two-sided Hoeffding--Serfling half-width \cite{serfling} is
+\[
+ CT\sqrt{\frac{[1-(m-1)/N]\log(2/\alpha)}{2m}}.
+\]
+Intersect with $[0,CT]$, return the full range for $m=0$ and use the
+exact total for $m=N$. This is a design-based probability statement
+for a fixed bounded list. It is not applicable to clustered or
+informative failure or a wrong peak.
+
+A further comparator linearly interpolates between successful cell
+centers with constant edges. It sums the interpolated grid and multiplies
+by $\Delta$. At zero successes both point predictors use zero as an
+explicit convention. We apply the rank rule above directly to the
+absolute mass errors of this interpolator, clipping the lower endpoint
+at zero. Arizona calibration takes the maximum error within each UTC
+day, using one schedule per calibration block. This is a group-level
+stress test under temporal shift. Exchangeability of consecutive
+experimental days is unverified.
+
+\paragraph{Performance measures.}
+We report mean width among nonempty intervals, empirical coverage over
+all cases and false exclusions, separating empty answers from finite
+intervals missing on either side. We count contradictions as failures,
+even when a decision process would return to a weaker class. Unbounded
+intervals have infinite width. Width gains are differences divided by
+additional attempts, omitted for nonfinite arguments. We also report
+mean absolute point error (MAE), using the midpoint for finite physical
+bounds. Width comparisons across changing feasible subsets require the
+failure rates alongside. For exact valid cases we report paired
+differences as well. Repeated randomizations of the same case do not
+create new test sites.
+
+\paragraph{Simulations.}
+On a 24-hour horizon let $\Delta=0.4$ h, $C=100$ kg/h and $D=8$
+kg/h per cell. Each of 600 calibration and 1,200 independent test
+histories has zero through four candidate pulses, equiprobably. At
+integer knots $j=0,\ldots,60$ we take the maximum of zero and
+$A-8|j-U|$ for each pulse, with independent $A\sim
+\mathrm{Unif}(5,100)$ and $U\sim\mathrm{Unif}(0,60)$. Linear
+interpolation gives exact cell means by averaging adjoining knots.
+The generating law implies both limits independently of which readings
+are revealed. A misspecification test replaces the pulses with rectangles
+of random half-width uniform on $[0.5,4]$ cells and uses their left-knot
+values as piecewise constant rates. This retains the peak but permits
+jumps.
+
+The exact channels have perfect availability, independent 70\%
+availability, or weather blocks with $\pi=0.35$, $p_0=0.25$ and
+$p_1=0.95$. In the noisy experiment the same block states and same
+availability masks apply. A valid positive-rate cell is detected with
+probability $(1-\exp(-x/18))$ times 0.60 or 0.98 in poor or fair
+conditions. If detected it returns $x\exp(B+E)$, with a shared
+$B\sim N(0,0.16^2)$ and independent $E\sim N(0,0.12^2)$. A valid
+blank yields a spurious uniform 4--20 kg/h report with probability
+0.03. The combined shift uses rectangular pulses and $\pi=0.70$
+while retaining calibration under the original law. All these
+probabilities are simulation settings, not fitted satellite parameters.

@@ -1,0 +1,186 @@
+\section{Results and monitoring decisions}
+
+\subsection{When adaptation helps}
+For the independent retrieval model with 12 attempts, $p=0.7$ and
+exact reports, the expected \emph{worst} width in Theorem~\ref{thm:dp}
+is 743.79 kg for the adaptive design, versus 852.05 kg for uniform
+and 1,074.50 kg for simple random timing. The twelfth attempt buys
+66.93 kg of expected worst-width reduction for the redesigned adaptive
+schedule. These are finite design calculations. For a static design,
+sum the increments of $w(d)$ against the probability of no successful
+attempt at distance less than $d$. If $j$ attempts fall there this
+probability is $(1-p)^j$. For random timing average it over the
+hypergeometric count $j$. The no-success endpoint is assigned width
+$C$ per cell.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{design.pdf}
+\caption{Left, expected worst width for exact reports and independent
+70\% availability. Right, empirical width attribution on histories
+satisfying the premises for the simple adaptive rule. Report uncertainty
+dominates the last bar. All masses refer to a simulated 24-hour horizon.}
+\label{fig:design}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Mean joint envelope width in kg at 12 attempts on 1,200
+simulated histories. The first three columns use exact values whenever
+available. The last uses simultaneous bands calibrated over all candidate
+slots. A dash indicates an untested combination.}
+\label{tab:schedule}
+\vspace{5pt}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+& Complete & Independent loss & Clustered loss & Clustered and noisy\\
+\midrule
+Uniform & 226.0 & 502.8 & 510.3 & 2,142.3\\
+Random & 456.3 & 693.3 & 740.9 & 2,192.2\\
+Stratified & 281.7 & 543.9 & 574.1 & 2,162.2\\
+Trigger & 240.1 & 489.1 & 518.3 & 2,152.7\\
+Adaptive & 226.0 & 413.0 & 599.7 & 2,177.9\\
+Weather & --- & --- & 443.6 & 2,134.7\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All joint intervals in Table~\ref{tab:schedule} contain the target
+mass. The simulations sample a much smaller set of histories than
+the adversary in Theorem~\ref{thm:dp}. Under independent loss the
+adaptive rule saves 89.82 kg on average relative to uniform (paired
+standard error 6.51 kg). From eight to twelve attempts its observed
+mean gain is 65.18 kg per additional attempt. Under clustered loss it
+\emph{costs} 89.35 kg (standard error 9.21). Repeated attempts in
+the same unfavorable block are often wasted. Updating the weather
+probability instead saves 66.72 kg relative to uniform (standard error
+5.00), with a narrower result on 65.8\% of histories. Standard errors
+refer to variation across independent simulated test histories, conditional
+on the procedures used here.
+
+\paragraph{Separating the losses.}
+With independent outages, uniform timing gives 226.04 kg from temporal
+gaps and 276.81 kg from lost retrievals. The adaptive rule accepts
+319.04 kg from timing and reduces retrieval loss to 93.98 kg. For
+clustered outages its corresponding terms are 425.80 and 173.90 kg,
+versus 273.77 and 169.84 for the weather rule.
+In the noisy simulation, 21,174 of 72,000 potential retrievals were
+unavailable, 5,787 were true misses and 1,045 were false positives.
+Adjacent availability correlation was 0.456. The all-slot radius
+71.84 kg/h covered every valid slot on 92.0\% of test histories.
+At the adaptive rule's actual visits, 1,172 of 1,200 histories met
+the simultaneous condition. On those, the three mean contributions
+in \eqref{eq:split} were 428.23, 174.43 and 1,574.60 kg. Conditioning
+explains the small difference from the unconditional width in
+Table~\ref{tab:schedule}. The weather rule offers little improvement
+once such a large error allowance is needed.
+
+Calibrating only the selected visits for the adaptive rule narrowed
+the noisy mean width to 1,661.28 kg with observed simultaneous
+report coverage 89.25\%. For the weather rule it was 1,493.99 kg
+among nonempty answers, with 87.67\% report coverage and one empty
+interval. These empirical fractions need not attain the nominal level
+conditional on one calibration set. High mass coverage, even when a
+report band fails, can simply reflect extensive remaining freedom.
+
+\subsection{Sharpness and predictive accuracy answer different questions}
+\begin{table}[htbp]
+\centering
+\caption{Twelve uniform attempts. Each entry is mean width in kg
+and empirical coverage in percent. Gaussian and bootstrap intervals
+are heuristics. The rank interval is calibrated on absolute interpolation
+errors. The last row uses both physical restrictions and, where necessary,
+all-slot detector bands.}
+\label{tab:methods}
+\vspace{5pt}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+& Smooth, exact & Smooth, noisy & Jumps, exact & Arizona, exact\\
+\midrule
+Gaussian & 370.1 / 98.9 & 412.5 / 82.7 & 340.7 / 92.4 & 3.01 / 98.4\\
+Bootstrap & 349.4 / 99.0 & 400.5 / 83.1 & 333.8 / 92.3 & 2.98 / 97.8\\
+Rank & 24.1 / 89.8 & 384.0 / 90.3 & 23.6 / 35.3 & 11.41 / 100\\
+Envelope & 226.0 / 100 & 2,142.3 / 100 & 232.4 / 40.1 & 27.87 / 97.3\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A narrow predictive interval can work well under its calibration law.
+With abrupt pulses, the exact-channel rank interval excludes 776 of
+1,200 totals. The incorrect change limit causes 696 empty answers
+and 23 further exclusions. The peak-only bound still covers every
+history but spans 1,920 kg. With both jumps and noisier weather, the
+rank comparator covers 78.5\%. Very wide noisy bands can conceal
+physical violations. On the original smooth histories the envelope
+midpoint's MAE is 77.65 kg versus 5.62 kg for interpolation at 12
+uniform exact visits. Minimax protection does not minimize average
+error under a particular pulse generator.
+
+\paragraph{Meter replay.}
+Twelve uniform exact measurements in each held-out quarter-hour leave
+400 kg of ambiguity under the peak alone. The October change limit fails
+on eight of 186 November blocks, of which five produce contradictions
+at the visited cells. The other three violations remain invisible.
+Halving the limit lowers mean feasible width to 14.98 kg and results in
+17 premise violations and seven empty sets. Multiplying by 1.5 gives
+40.46 kg, eight violations and three empty sets. The narrow Gaussian
+intervals in Table~\ref{tab:methods} contain the full common-error
+reference range on only 39.8\% of blocks. This is a sensitivity
+calculation, not a recalculated confidence level.
+
+At equal cost of 30 exact visits the central blackout gives 81.37 kg
+mean joint width on nonempty cases, four contradictions and two
+additional false exclusions. Alternating cells gives 12.03 kg and
+seven contradictions with no additional exclusions. Interpolation
+MAE drops from 0.798 to 0.043 kg. On the 13 overlapping November hours the
+same comparison gives 816 versus 161 kg mean widths. One hour violates
+the change premise even though all 13 totals are covered.
+Across 32 simulated independent-outage masks per November block,
+12 uniform attempts give 53.28 kg and 100 empty sets in 5,952 replays.
+Adaptation gives 44.98 kg and 83 empty sets. There are still only
+16 distinct test days. For random timing and perfect retrieval, the
+peak-based Serfling interval averages 179.04 kg and covers every
+tested block. Its probabilistic guarantee uses only the peak and the
+random design.
+
+\paragraph{Cross-campaign stress.}
+At the original event resolution, the 2022 training peak is exceeded
+on 21 of 78 METEC test days. Only 19 days have a 24-minute mean
+above it. Twelve of these violations are visible at 12 uniform visits.
+Seven are missed. Fourteen days violate the cell-change premise and
+20 violate at least one cell restriction. Joint bounds cover 66 days with mean feasible width 120.95 kg. The Gaussian,
+bootstrap and rank comparators give widths of 29.15, 27.10 and 8.24 kg
+and cover 74, 74 and 56 days, respectively. With the 2022 calibration frozen, restricting the 2023 test sample to 27
+count-consistent days gives three empty joint sets and ten exclusions
+by the rank comparator. Restricting both years leaves 48 calibration days
+and 27 test days. The rank radius rises from 4.37 to 5.53 kg and six
+test days are excluded. The joint limits and three contradictions are
+unchanged. Monitoring more often can expose a wrong
+assumption, so a higher contradiction rate need not imply a worse
+measurement program.
+
+\section{Operational implications and scope}
+First specify the accounting horizon, averaging support and measurement
+budget. With only snapshots and no change information, state the
+unbounded result or peak range. If exposure mass is available, use
+\eqref{eq:paths} to avoid double counting. With a defensible change
+limit and reliable retrievals, spread the visits across the horizon.
+Under independent failures use \eqref{eq:bell}, updating after each
+attempt. If local evidence supports persistence of weather conditions,
+update the success probability as well. Use a separately randomized probability sample when relying on
+the simple-random-sample guarantee. Record every attempted
+opportunity, including blanks and failures, and never change a missing
+value to zero. When constraints conflict, report the contradiction and
+recompute only under weaker, independently defensible premises.
+
+These calculations do not validate a satellite's averaging kernel,
+provide operational facility peak or slew certificates, test annual
+coverage on uncontrolled sites or price a real tasking schedule.
+The Arizona masks are idealized reads from the reference itself.
+The paired detection results concern a different observational task.
+A joint guarantee for actual cumulative satellite estimates would
+require matched, continuous source histories, a complete opportunity
+ledger, calibrated error behavior under the deployed policy and
+validation in the target operating regime.

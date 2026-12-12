@@ -106,6 +106,7 @@ class Steps:
 class Bounds:
     lower: Linear | Steps
     upper: Linear | Steps | None
+    free_cell: int | None = None
 
     @property
     def totals(self):
@@ -124,7 +125,12 @@ class Bounds:
                 # With no finite point upper bound, a constant lift is feasible.
                 lift = (m - a) / self.lower.knots[-1][0]
                 return Linear(tuple((t, y + lift) for t, y in self.lower.knots))
-            raise ValueError("use windows(..., target=...) for an unbounded step family")
+            j = self.free_cell
+            if j is None:
+                raise ValueError("unbounded step solution needs a free cell")
+            rates = list(self.lower.rates)
+            rates[j] += (m-a)/(self.lower.edges[j+1]-self.lower.edges[j])
+            return Steps(self.lower.edges,tuple(rates),self.lower.overrides)
         alpha = (m - a) / (b - a)
         low, high = self.lower, self.upper
         if isinstance(low, Linear):
@@ -230,8 +236,11 @@ def windows(T, observations=(), *, points=(), cap=None, target=None):
     # All vertices reach 0 in the original graph by nonnegativity.
     reverse = _shortest(len(t), [(j, i, w) for i, j, w in arcs])
     forward = _shortest(len(t), arcs)
+    # The first unreachable vertex ends a cell not covered by a finite
+    # upper edge. Extra mass there cannot break a lower bound.
+    free = forward.index(None)-1 if forward[-1] is None else None
     return Bounds(steps([-v for v in reverse]),
-                  None if forward[-1] is None else steps(forward))
+                  None if free is not None else steps(forward), free)
 
 
 def geometry(T, times):

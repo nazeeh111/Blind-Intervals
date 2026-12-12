@@ -1,0 +1,24 @@
+{
+  "abrupt": {
+    "adjacent_live_corr": 0.34381987249229656,
+    "fn": 1223,
+    "fp": 826,
+    "live_rate": 0.4603611111111111,
+    "missing": 38854,
+    "potential": 72000,
+    "tn": 27912,
+    "tp": 3185,
+    "zero_histories": 263
+  },
+  "simulation": {
+    "adjacent_live_corr": 0.45636941292588784,
+    "fn": 5787,
+    "fp": 1045,
+    "live_rate": 0.7059166666666666,
+    "missing": 21174,
+    "potential": 72000,
+    "tn": 32341,
+    "tp": 11653,
+    "zero_histories": 263
+  }
+}

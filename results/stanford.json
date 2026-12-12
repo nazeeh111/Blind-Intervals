@@ -1,0 +1,166 @@
+{
+  "bands": 12,
+  "disjoint": 4,
+  "emit_meter": {
+    "figure_minute_available_seconds": 251,
+    "first": "2025-06-03T17:21:26",
+    "lag_checks": {
+      "lag_0_299": {
+        "delta": 0.0230491427363404,
+        "n": 300,
+        "rate": 793.9516334594305
+      },
+      "lag_0_300": {
+        "delta": 1.1368683772161603e-13,
+        "n": 301,
+        "rate": 793.9285843166942
+      },
+      "lag_1_299": {
+        "delta": 0.09932393495012093,
+        "n": 299,
+        "rate": 794.0279082516442
+      },
+      "lag_1_300": {
+        "delta": 0.07594371243078513,
+        "n": 300,
+        "rate": 794.0045280291249
+      }
+    },
+    "last": "2025-06-03T17:36:10",
+    "n_seconds": 885
+  },
+  "examples": {
+    "02162025_GO4": {
+      "contain_band": 0,
+      "contain_mean": 0,
+      "disjoint": 1,
+      "display_range": [
+        425,
+        425
+      ],
+      "ground_interval": [
+        776.4190532447977,
+        791.9628134580595
+      ],
+      "intervals": 1,
+      "mae": 359.1909333514286,
+      "mean_kg_h": 784.1909333514286,
+      "n": 1,
+      "utc": "21:46:43"
+    },
+    "04292025_TG1": {
+      "contain_band": 1,
+      "contain_mean": 1,
+      "disjoint": 0,
+      "display_range": [
+        1123,
+        1123
+      ],
+      "ground_interval": [
+        803.8447472488987,
+        812.9824180789254
+      ],
+      "intervals": 1,
+      "mae": 314.58641733608795,
+      "mean_kg_h": 808.413582663912,
+      "n": 1,
+      "utc": "18:45:00"
+    },
+    "06032025_ET": {
+      "contain_band": 6,
+      "contain_mean": 6,
+      "disjoint": 3,
+      "display_range": [
+        87,
+        1406
+      ],
+      "ground_interval": [
+        786.2435962405236,
+        801.6135723928646
+      ],
+      "intervals": 9,
+      "mae": 322.4714337266777,
+      "mean_kg_h": 793.9285843166941,
+      "n": 10,
+      "utc": "17:35:10"
+    },
+    "06072025_GH4": {
+      "contain_band": 1,
+      "contain_mean": 1,
+      "disjoint": 0,
+      "display_range": [
+        937,
+        937
+      ],
+      "ground_interval": [
+        825.555801801209,
+        841.9665212494552
+      ],
+      "intervals": 1,
+      "mae": 103.23883847466789,
+      "mean_kg_h": 833.7611615253321,
+      "n": 1,
+      "utc": "21:45:49"
+    }
+  },
+  "examples_source": "Reuland et al. v1 Fig. 3",
+  "phase_notebooks": {
+    "1": {
+      "outcome_fields": [
+        "FN",
+        "FP",
+        "TP",
+        "TN",
+        "Cloudy",
+        "NT",
+        "AT_Filtered_other",
+        "ET_Filtered"
+      ],
+      "output_cells": 0,
+      "uses_external_reports": true
+    },
+    "2": {
+      "outcome_fields": [
+        "FN",
+        "FP",
+        "TP",
+        "TN",
+        "Cloudy",
+        "NT",
+        "AT_Filtered_other",
+        "ET_Filtered"
+      ],
+      "output_cells": 0,
+      "uses_external_reports": true
+    },
+    "3": {
+      "outcome_fields": [
+        "FN",
+        "FP",
+        "TP",
+        "TN",
+        "Cloudy",
+        "NT",
+        "AT_Filtered_other",
+        "ET_Filtered"
+      ],
+      "output_cells": 0,
+      "uses_external_reports": true
+    },
+    "4": {
+      "outcome_fields": [
+        "FN",
+        "FP",
+        "TP",
+        "TN",
+        "Cloudy",
+        "NT",
+        "AT_Filtered_other",
+        "ET_Filtered"
+      ],
+      "output_cells": 0,
+      "uses_external_reports": true
+    }
+  },
+  "team_reports": 13
+}

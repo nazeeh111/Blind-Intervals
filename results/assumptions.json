@@ -1,0 +1,47 @@
+{
+  "abrupt": {
+    "change": 8.0,
+    "hours": 24.0,
+    "peak": 100.0,
+    "repetitions": 1,
+    "seed": 641,
+    "test": 1200,
+    "train": 600
+  },
+  "arizona": {
+    "change": 74.68566462145199,
+    "hours": 0.25,
+    "peak": 2000.0,
+    "repetitions": 32,
+    "seed": 645,
+    "test": 186,
+    "train": 61
+  },
+  "metec": {
+    "change": 6.0617941418125,
+    "hours": 24.0,
+    "peak": 6.3948597540000005,
+    "repetitions": 32,
+    "seed": 650,
+    "test": 78,
+    "train": 103
+  },
+  "metec_complete": {
+    "change": 6.0617941418125,
+    "hours": 24.0,
+    "peak": 6.3948597540000005,
+    "repetitions": 32,
+    "seed": 650,
+    "test": 27,
+    "train": 103
+  },
+  "simulation": {
+    "change": 8.0,
+    "hours": 24.0,
+    "peak": 100.0,
+    "repetitions": 1,
+    "seed": 637,
+    "test": 1200,
+    "train": 600
+  }
+}

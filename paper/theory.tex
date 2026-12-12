@@ -1,0 +1,288 @@
+\section{What a perfect observation identifies}\label{sec:math}
+
+Fix a horizon $[0,T]$, with $0<T<\infty$ hours. A history $q$ is a
+nonnegative, finite-valued integrable function in kg of methane per hour.
+Its target mass in kg is
+\[
+        M(q)=\int_0^T q(t)\,\dd t .
+\]
+We work with pointwise representatives, since sampling at a time is not
+defined on equivalence classes modulo null sets. An identified set is the
+image under $M$ of \emph{all} histories satisfying the stated restrictions.
+It may be empty. A peak restriction $q\le C$ is pointwise. We use
+$C=\infty$ for no restriction. A finite change restriction means
+$|q(t)-q(s)|\le L|t-s|$, with $L$ in kg/h$^2$. Neither restriction follows
+from fitting through the observations.
+
+\begin{theorem}[Snapshots, exposures and unobserved mass]\label{thm:free}
+Let finitely many point bands $a_i\le q(t_i)\le b_i$ be mutually
+consistent at coincident times and intersect $[0,C]$ after merging.
+\begin{enumerate}
+\item With only point bands, the identified set is $[0,CT]$ if $C<\infty$
+and $[0,\infty)$ otherwise.
+\item Also allow finitely many exposure constraints
+$A_j\le\int_{s_j}^{e_j}q\le B_j$, $0\le s_j<e_j\le T$, where an upper
+limit can be infinite. Partition at all exposure endpoints, including
+$0=u_0<\cdots<u_m=T$. Let $P_i$ be cumulative mass at $u_i$.
+Write each inequality $P_v-P_u\le c$ as an arc $u\to v$ of length $c$.
+Include the inequalities
+\[
+  0\le P_i-P_{i-1}\le C(u_i-u_{i-1}),\qquad P_0=0,
+\]
+omitting infinite bounds. There is a feasible history if and only if
+there is no negative cycle. With $d$ denoting shortest-path length,
+the sharp lower and upper masses are
+\begin{equation}
+              -d(m,0),\qquad d(0,m).                       \label{eq:paths}
+\end{equation}
+An infinite upper endpoint means an unbounded ray. Without a peak
+restriction this occurs precisely when some positive-length cell is
+uncovered by all finite-upper exposures. Every finite intermediate
+mass is attained.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For a desired finite mass $z$ in part 1, take the constant rate $z/T$
+and set the observed points to admissible values. Finitely many changes
+leave the integral fixed. Conversely nonnegativity and the peak bound
+give the two inequalities. A zero-length snapshot is therefore
+fundamentally different from a mean over a time window.
+
+For part 2, nonnegative increments give zero-length arcs $i\to i-1$
+(where length means arc weight). Every vertex can reach zero. Summing
+around a negative cycle precludes any feasible $P$. In its absence
+$P^-_i=-d(i,0)$ satisfies every arc by the triangle inequality, with
+$P^-_0=0$. Any feasible $P$ has $P_i\ge P^-_i$ by summing along paths
+back to zero. If $m$ is reachable from zero, every vertex is, and
+$P^+_i=d(0,i)$ attains all upper bounds by the same argument. Realize
+either solution by a constant rate $(P_i-P_{i-1})/(u_i-u_{i-1})$ on
+each cell, overriding point values as in part 1. Interpolating these
+rates realizes intermediate masses.
+
+A finite peak supplies all forward edges. Otherwise a finite forward
+path must cross each intervening cell via some upper exposure. Conversely,
+from any reachable prefix, a covering upper exposure on the next cell
+starts at a reachable vertex and extends that prefix. Thus failure to
+reach $m$ leaves an uncovered cell. Add an arbitrary nonnegative mass
+there to $P^-$, leaving finite upper exposures unchanged and only
+increasing lower-exposure integrals. The finite set of point observations
+can again be restored.
+\end{proof}
+
+For example, over 12 hours, masses 14 kg on $[0,7]$ and 18 kg on
+$[4,12]$ give $[18,32]$ kg. The shared mass may be anything from 0 to
+14 kg. Relocating the same constraints to $[0,4]$ and $[7,12]$ instead
+gives $[32,\infty)$ kg. The distinction persists under arbitrarily
+precise measurement.
+
+\paragraph{Continuity alone.}
+Suppose the snapshots are exact and there are no exposure constraints.
+With continuous histories, arbitrarily thin disjoint triangular
+interpolants through positive values drive mass to zero. A positive
+observation prevents attainment of zero. For a finite peak, apply the
+same argument to $C-q$ at the top endpoint. An endpoint is included
+exactly when the corresponding constant history fits. Convexity fills
+the interior, with the singleton case $C=0$ immediate. Without a peak,
+add a triangle of any desired area in a gap free of samples. Even
+continuity cannot furnish a finite upper bound. The same added triangle
+works in an uncovered open exposure gap when a continuous feasible
+history already exists.
+
+\section{Regularity, extremal histories and sensitivity}
+
+\begin{theorem}[Sharp rate envelopes]\label{thm:cone}
+For point bands only and $0\le L<\infty$, define
+\begin{align}
+   \ell(t)&=\max\{0,\max_i(a_i-L|t-t_i|)\}, \nonumber\\
+   u(t)&=\min\{C,\min_i(b_i+L|t-t_i|)\}.                  \label{eq:cones}
+\end{align}
+After intersecting with $[0,C]$, feasibility is equivalent to
+$a_i\le b_j+L|t_i-t_j|$ for all pairs, including $i=j$.
+Infeasibility gives the empty set. In the feasible case, if a finite
+upper anchor or peak exists, the identified set is exactly $[M(\ell),M(u)]$. Otherwise it is
+$[M(\ell),\infty)$. Empty maxima and minima contribute no restriction.
+\end{theorem}
+
+\begin{proof}
+Every feasible history lies between these cones. The pairwise test
+ensures that each finite envelope respects every band at its anchor.
+The maximum or minimum of finitely many $L$-Lipschitz functions retains
+the same constant, including the horizontal walls. Thus both finite
+envelopes are feasible. The convex combination $(1-\lambda)\ell+\lambda u$
+realizes any intermediate mass. With no finite upper constraint, lift
+the entire lower envelope by an arbitrary nonnegative constant.
+\end{proof}
+
+This uses the classical Lipschitz extension construction
+\cite{mcshane}. To integrate exactly, add unconstrained endpoints at
+$0,T$ and sort all knots. Propagate each lower bound minus $L$ times
+elapsed time and each upper bound plus that allowance to its neighbor,
+first forward and then backward. The tighter of all propagated bounds
+is the appropriate envelope at the knot. Between adjacent knots only
+their two tightened cones and a horizontal wall can be active. Integrate
+trapezoids split at crossings. The cost after sorting is linear in the
+number of knots. The supplied exact solver uses rational arithmetic.
+
+For an exact interior gap of length $h$ with endpoints $x,y$ and
+$L>0$, put $\delta=y-x$. The two masses \emph{before clipping} are
+\begin{equation}
+ \frac{h(x+y)}2 \ \pm\ \frac{L^2h^2-\delta^2}{4L}.       \label{eq:lens}
+\end{equation}
+The upper peak is $(x+y+Lh)/2$ and the lower trough is
+$(x+y-Lh)/2$. Add the square of the negative part of the trough
+divided by $L$ to the lower mass, and subtract the squared excess
+of the peak over $C$ divided by $L$ from the upper mass. Outer gaps
+have only one observed neighbor. For $L=0$ intersect the bands and
+multiply by $T$.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\linewidth]{envelopes.pdf}
+\caption{Two histories with the same three exact observations. The filled
+area is the mass ambiguity under the slope restriction alone. The
+horizontal line illustrates a separate peak scenario. The table reports
+attainable endpoints.}\label{fig:cones}
+\end{figure}
+
+\paragraph{Worked example.}
+Rates 2, 5 and 1 kg/h at hours 1, 4 and 9 on $[0,12]$ are consistent
+with a mass of $10^6$ kg in the unrestricted class. A peak of 6 kg/h
+alone gives $[0,72]$ kg. A slope bound of 2 kg/h$^2$ alone gives
+$[119/8,435/8]$ kg. Imposing both gives $[119/8,52]$ kg. Changing the
+three exact readings to bands of radius 1 kg/h under only the slope
+restriction gives $[17/2,531/8]$ kg. These are examples of different
+feasible classes, never inferred equipment limits.
+
+\paragraph{How much can a misspecified bound cost?}
+Holding the observations fixed, increasing $C$ by $\eta$ raises the
+upper endpoint by at most $\eta T$. This is sharp for point data
+without slope control. Increasing $L$ by $\gamma$ moves each finite
+endpoint out by at most
+$\gamma\int_0^T\max_i |t-t_i|\,\dd t\le \gamma T^2$ when anchors exist.
+Indeed, extrema of a family change by no more than its greatest pointwise
+perturbation. Widening all finite point bounds by $\varepsilon$ on
+each side moves each endpoint at most $\varepsilon T$. These
+comparisons assume the initial feasible set is nonempty. A history
+with a short, unbounded excursion evades any such bound if no allowance
+on its height or total mass is available. In the integrable class an
+independent excess budget $\int(q-C)_+\,\dd t\le R$ gives $M\le CT+R$.
+A good fit at the observed times does not bound $R$.
+
+\paragraph{What an exposure identifies.}
+A mean over a known window constrains its integral after multiplication
+by the duration. Under an independent $L$, a centered mean over width
+$h$ differs from the midpoint value by at most $Lh/4$, by integration
+of the distance to the center. This yields an outer approximation for
+joint window and slope constraints, without a claim of sharpness.
+A plume-derived estimate need not have a rectangular averaging kernel.
+A detection by itself supplies neither a five-minute integral nor a
+duration.
+
+\section{A monitoring rule with a stated objective}\label{sec:policy}
+
+\subsection{When all scheduled points are observed}
+For a nonempty design $S$ of $n$ exact times let
+$d_S(t)=\min_{s\in S}|t-s|$. The width under a slope limit alone
+is at most $2L\int d_S$. A constant report $b\ge LT$ attains this
+bound via $b\pm Ld_S$. If the outer gaps are $e_0,e_n$ and the inner
+gaps are $h_j$, then
+\begin{equation}
+ \int_0^T d_S(t)\,\dd t =
+ \frac{e_0^2+e_n^2}{2}+\frac14\sum_{j=1}^{n-1}h_j^2
+ \ \ge\ \frac{T^2}{4n}.                                  \label{eq:design}
+\end{equation}
+For example, a Voronoi interval of length $v$ contributes at least
+$v^2/4$ and Cauchy--Schwarz bounds the sum. Equal cells with observations
+at their midpoints achieve equality. The minimax width is $LT^2/(2n)$,
+and the gain at the next visit is $LT^2/[2n(n+1)]$ for redesigned
+grids. No deterministic sequential rule improves the worst case, since
+constant replies determine a path on which the same construction applies.
+For a realized interval $[a,b]$, its midpoint minimizes worst absolute
+error, with value $(b-a)/2$. This follows by considering the two endpoints.
+
+\subsection{Equal exposures with failed attempts}
+Partition into $N$ cells of length $\Delta=T/N$ and write $x_j$ for
+the mean rate in cell $j$. Then $M=\Delta\sum_j x_j$ exactly. A peak
+bound alone with $k$ distinct exact cell means leaves width
+$C\Delta(N-k)$. An adjacent-change hypothesis
+$|x_{j+1}-x_j|\le D$ can be imposed separately. An instantaneous
+Lipschitz bound implies $D=L\Delta$ by integrating shifted differences.
+The converse fails. Cell means satisfying the discrete restrictions
+are attainable by a step history in the \emph{cell} model. Replacing
+$L|t-t_i|$ by $D|j-i|$ in Theorem~\ref{thm:cone} gives sharp discrete
+endpoints. A known physical peak also implies that the moving average
+of width $w$ is $C/w$-Lipschitz, since shifting replaces at most the
+shift length of material at either end. For disjoint adjacent means of
+width $w$ this gives only $D=C$, already implied by the peak.
+
+Suppose $0<C<\infty$ and $0\le D<\infty$. A successful reading gives
+a center with hard error at most $r$. For successful cells $S$ define
+\[
+ w(d)=\min\{C,2r+2Dd\},\quad w(\infty)=C,\qquad
+ W(S)=\Delta\sum_{j=0}^{N-1} w(d_S(j)).
+\]
+Here $d_S(j)$ is distance in cell indices, infinite if $S$ is empty.
+
+\begin{theorem}[Causal minimax design]\label{thm:dp}
+Consider exactly $k$ attempts, one at a time in increasing cell
+order. Each attempt succeeds with probability $p$ conditionally on
+the past, the selected cell and the fixed history. Successes are
+exogenous to the measurement errors. For fixed success locations $S$, maximizing over all compatible
+report centers gives width $W(S)$. This maximization does not condition
+on actions taken by a particular value-dependent policy. The smallest expected worst width, even allowing
+sequential adaptation to reported values, equals the minimum expected
+$W(S)$ over policies depending only on availability history. It is
+computed by the following recursion.
+\end{theorem}
+
+Index cells from 0. At cell $i$, let $s<i$ be the last successful cell,
+or $-1$ if there is none. The cost through $s$ has been paid. In
+sum-of-rates units put
+\[
+ G(s,i)=
+ \begin{cases}
+ \sum_{j=0}^{i}w(i-j),&s=-1,\\
+ \sum_{j=s+1}^{i}w(\min(j-s,i-j)),&s\ge0 .
+ \end{cases}
+\]
+With $b$ attempts left, write $V(i,b,s)$ for minimum expected remaining
+cost. No remaining attempts cost $\sum_{j>s} w(j-s)$ up to $N-1$,
+or $NC$ if $s=-1$. For $1\le b\le N-i$ take the smaller of
+\begin{align}
+ \mbox{wait}\quad & V(i+1,b,s), \nonumber\\
+ \mbox{try}\quad &
+  p\{G(s,i)+V(i+1,b-1,i)\}+(1-p)V(i+1,b-1,s).           \label{eq:bell}
+\end{align}
+Waiting is forbidden if $N-i=b$. Return $\Delta V(0,k,-1)$.
+
+\begin{proof}
+A nearest observation bounds the difference of any two admissible
+rates in a cell by $2r+2Dd$, and the walls bound it by $C$. Constant
+reports $C/2$ make both envelopes $C/2\pm w(d)/2$ feasible, including
+the all-failure case. The same true constant history and zero measurement
+error generate these replies along every decision path. With those
+replies any extra value information is constant, giving a lower bound
+on every policy's worst expected loss. Conversely the optimal
+availability-only rule is bounded by that loss for every feasible
+history. After success at $i$ no future success can be closer to a
+cell at or before $i$ than its nearest existing success. Thus $G$
+is final for those newly charged cells. Backward induction proves
+the recursion, which uses $O(kN^2)$ states and constant work per
+state with tabulated gap sums.
+\end{proof}
+
+If failures cluster into known blocks, a binary latent weather state can
+be integrated out. Let a block be poor with probability $\pi$ and
+retrieval probability $p_0$ in poor or $p_1$ in fair weather, conditionally
+independent given the state. For $m$ past attempts and $v$ successes
+in the current block put
+\[
+ z_a=\pi_a p_a^v(1-p_a)^{m-v},\quad
+ (\pi_0,\pi_1)=(\pi,1-\pi),\qquad
+ p_*=(z_0p_0+z_1p_1)/(z_0+z_1).
+\]
+Use $p_*$ in \eqref{eq:bell}, increment counts at attempts, and reset
+at the next block. This optimizes the same geometry for the stipulated
+availability model. A policy optimized for exact retrievals is only a
+heuristic when reports are noisy or reports convey weather information.

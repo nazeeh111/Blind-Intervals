@@ -20,6 +20,20 @@ class Certificates(unittest.TestCase):
         with self.assertRaises(ValueError):
             verify(case, result["lower"])
 
+    def test_decimal_input(self):
+        cases = [
+            {"hours":1,"points":[[0,0.1,0.1]],"slope":2},
+            {"hours":0.1,"points":[[0.05,0.3,0.3]],"slope":0.25,"cap":None,
+             "target":0.03},
+            {"hours":0.1,"points":[[0.02,0.3,0.3]],"cap":0.3,
+             "windows":[[0,0.05,0.01,0.01]],"target":0.02},
+        ]
+        for case in cases:
+            serialized=json.loads(json.dumps(solve(case),default=str))
+            for h in serialized.values():
+                if h is not None:
+                    self.assertEqual(verify(case,h),F(h["kg"]))
+
     def test_examples(self):
         with open("examples.json") as f:
             inputs = json.load(f)

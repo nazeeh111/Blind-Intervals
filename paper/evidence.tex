@@ -1,0 +1,194 @@
+\section{Archived observations and their limits}\label{sec:data}
+All observations precede this analysis. We used no newly commissioned
+measurements. We check reports against controlled events, reconstruct totals from
+complete ground-meter windows and replay a recorded schedule. A ground flow meter is a reference
+instrument with uncertainty. It is not a satellite.
+
+\subsection{Audit of the one-year evaluation}
+The Stanford deposit \cite{repository} covers a cooperative phase in 2024
+and four blind phases in 2025. We inspected the public viewer for
+version 17 (15 September 2026), its README, variable dictionary and all
+four comparison notebooks. We counted 166 cooperative and
+$130+122+128+101=481$ blind-phase release summary files, each category
+with the same number of release traces. The 481 positive-event files
+alone cannot give a sampling frame for the 265 blank controls.
+
+The notebooks define detection, false alarm, true negative and miss
+indicators, together with no tasking, cloud filtering, other team
+filtering and experimenter exclusion. In Phase 1 a miss requires a
+feasible detection attempt, a negative call and a positive metered rate,
+subject to quality filters. All four notebooks refer to team reports
+outside the deposit and contain no saved output cells. The README
+explicitly reserves those reports for separate release. Code defining a
+join cannot supply the missing rows.
+
+The journal links workbooks for Figs.~1, 2, 4 and 5. Their contents
+could not be verified in this study, so the inventory finding applies
+only to the Stanford version. The publication \cite{reuland} gives
+a separate accounting. Imagery
+was obtained for 393 of 481 releases and 233 of 265 blanks. The
+acquisition rates differ by $-6.22$ percentage points. The 626 imaged
+events led to 2,259 responses, with 488 team filters and 21 further
+responses excluded for timing. The remaining 1,750 reconcile as
+$689+443+547+71$ (true positive, miss, true negative, false positive).
+The resulting \emph{pooled response} rates are $689/1132=60.9\%$
+and $71/618=11.5\%$ for sensitivity and false positives, respectively.
+Seven positive detections lacked quantification. These are arithmetic
+checks of published counts, not a re-estimation of instrument performance.
+
+\paragraph{A test that can be made on individual releases.}
+We linked the four selected scenes in Fig.~3 of the version 1 preprint
+\cite{preprint} by date and instrument to the archived release
+summaries. These examples were chosen for illustration by the original
+authors. Among 13 displayed estimates, 12 have displayed intervals.
+Four intervals are disjoint from the corresponding ground mean's
+reported 95\% interval (Table~\ref{tab:scenes}). Neither nominal
+coverage nor detection rates can be estimated from this selection.
+\begin{table}[htbp]
+\centering
+\caption{Selected 2025 releases. Rates are in kg/h. Each row is a single
+scene. The ten EMIT analyses do not represent ten visits.}
+\label{tab:scenes}
+\vspace{5pt}
+\small
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Date & Instrument & Meter mean & Report range & Disjoint / available\\
+\midrule
+16 Feb & GHOSt     & 784.19 & 425 & 1/1\\
+29 Apr & Tanager-1 & 808.41 & 1,123 & 0/1\\
+3 Jun  & EMIT      & 793.93 & 87--1,406 & 3/9\\
+7 Jun  & GHGSat    & 833.76 & 937 & 0/1\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The EMIT summary gives 17:35:10 UTC. Its 885 consecutive one-second
+records end at 17:36:10. Averaging both endpoints of the preceding
+five minutes (301 samples) reproduces 793.9286 kg/h. The two half-open
+300-second conventions give 793.9516 and 794.0045 kg/h. The 17:37 label in the figure text extraction falls beyond this trace. We therefore use the release ID
+and archived time and do not infer a more accurate imaging time from
+the label. Only 251 of the preceding 300 seconds are present for
+17:37:00 under the left-closed convention.
+
+\subsection{Two other blind campaigns}
+We used the first submission stage only, grouping valid responses by
+satellite and recorded UTC overpass time. The 2021 matched table
+\cite{sherwin21} contains 49 such first-stage rows, including four with
+no measurement and six filtered retrievals. Of 36 valid responses to
+releases, 32 were detections and four were misses. All four misses
+had archived five-minute ground-rate lower limits above 1,000 kg/h.
+Even that proposed hard ceiling on a negative call would falsely
+exclude all four ground intervals. Three correct blank responses came
+from a \emph{single} blank timestamp. At least one team detected every one
+of the 14 scorable positive events, with disagreement on three.
+
+For 2022 \cite{sherwin22,elabbadi}, we required the strict
+\texttt{QC=OK} flag and a numeric first-stage rate. Of 208 rows, 90
+had other flags, and three of the 118 remaining rows had no numeric
+rate. These three are unresolved. We treated zero recorded whole-gas flow as an assumed blank
+when the methane field was absent. We counted every
+strictly positive metered rate as a release, even the small Sentinel-2
+case discussed by Sherwin et al. \cite{sherwin22}. Thus we use a
+different denominator and threshold from the published classification.
+On this convention 115 scorable rows yielded 44 detections, 43
+misses, 28 correct blank responses and no false positives. Requiring an explicit methane
+value instead leaves seven correct blank responses and 21 unresolved
+truth labels. With the whole-gas convention, 23 of 33 positive satellite--timestamp
+groups had a detection. Teams disagreed on 14. The blank responses
+spanned 13 groups. Nine satellite-days have multiple recorded minutes.
+Grouping more coarsely by satellite and UTC day instead gives 18 of
+25 positive groups with a detection, 12 with disagreement and 11 blank
+groups. No team repeats or conflicting ground signs occur in these
+coarser scorable groups. Neither grouping proves physical event identity.
+
+Pooled sensitivities of 88.9\% and 50.6\% become 92.9\% and 50.8\%
+when each positive timestamp group receives equal weight. The
+coarser 2022 grouping gives 50.5\%. Resampling complete
+UTC days 3,000 times gives descriptive central 90\% ranges of
+78.9--97.4\% and 39.0--61.0\% for pooled sensitivity. These resamples
+preserve same-day dependence but cannot repair selection or establish
+independence between days. Ground uncertainty matters for a threshold test. At 1,000 kg/h in 2022, 20 negative responses exceed
+that level at the reference mean, 16 even at the lower endpoint and
+24 at the upper endpoint, using mean $\pm1.96$ reported standard
+deviations with a zero floor.
+
+For a transfer stress test we use each 2021 satellite--timestamp
+group's maximum absolute rate error, with valid negatives centered at
+zero. The 90\% rank is the largest of 15 group scores, 5,024 kg/h.
+In the 2022 holdout we omit the LARS WorldView-3 quantification
+as in \cite{sherwin22}. The radius covers all available estimates
+within 44 of 45 remaining groups but is too large to constrain many
+plausible emissions. Using the farther ground interval endpoint
+instead increases the radius to 5,327 kg/h with the same group count.
+The two campaigns differ, so this is a transfer diagnostic without
+an exchangeability guarantee.
+
+\subsection{Masked independent reference histories}
+The Arizona 2022 archive \cite{elabbadi} supplies an independent
+campaign relative to the 2025 trial, with second-by-second Coriolis
+readings converted to methane using the archive's gas composition
+series. We use its reported methane field as given. Of 713,975 rows
+on 35 dates, 396,251 have quality code zero and a usable nonnegative
+rate and uncertainty. We exclude non-testing periods, filled readings,
+below-accuracy flags and invalid values. We require every second of
+each UTC-aligned quarter-hour. No gap is interpolated in the reference.
+
+This gives 247 quarter-hours on 26 dates, or 222,300 seconds. The mean
+absolute step is 0.95 kg/h among adjacent seconds in retained blocks
+versus 1.31 across all adjacent usable pairs. Complete windows favor
+less variable conditions. We use 61 October blocks on ten dates for
+calibration and 186 November blocks on 16 dates for testing, with
+60 disjoint 15-second means per block. The November reference totals
+5,089.37 kg over those windows only. A secondary check uses one-minute means in the 13 complete
+UTC-aligned November hours. Three October hours enter only a pooled
+diagnostic. These hours overlap the shorter windows and are not
+additional independent cases.
+
+\paragraph{Restrictions and uncertainty.}
+For Arizona we examine the independently documented upper operating
+range of 2,000 kg/h for the largest whole-gas metering path
+\cite{sherwin22}. Methane mass flow cannot exceed whole-gas flow.
+Using this range as a peak is a scenario conditional on operation
+within that specification, not a certified limit on transients.
+The largest retained one-second value is 1,716.91 kg/h. Ten
+usable seconds outside the retained blocks exceed 2,000, reaching
+2,830.21 kg/h. No complete 15-second mean among 25,770 eligible bins
+does (maximum 1,997.31). The archive itself therefore contradicts using
+the nominal rating as a campaign-wide bound on one-second readings.
+We have no
+independent hard bound on the instantaneous derivative. As a fallible
+empirical alternative, we fix $D=74.686$ kg/h per 15-second cell
+from the upper order statistic at the October 90th percentile of
+blockwise maximum absolute changes. For the exploratory hour check
+we scale it by four. A hard change limit on future days cannot be
+deduced from a historical percentile.
+
+As a reference sensitivity calculation we shift all metered cell means
+together by $\pm1.96$ times the cell-average archived standard
+deviation, flooring lower rates at zero. In the November blocks the
+mean standard deviation of total mass under independent second errors
+would be 0.0022 kg, versus 0.0644 kg if all errors move in perfect
+positive correlation. These follow from the root sum of squared
+standard deviations and their sum, respectively, divided by 3,600.
+They do not cover unknown common bias in calibration or gas composition.
+
+\paragraph{A full campaign holdout.}
+The METEC release tables \cite{daniels} give start and end times, methane
+rates in g/h and an uncertainty field for each listed source. We convert
+to kg/h, sum simultaneous sources, integrate exact overlaps with 24-minute
+cells, and use only interior UTC days. Zero outside recorded intervals
+defines \emph{listed schedule mass}. It cannot establish an absence
+of other emissions. Source counts differ from listed rows in 93 of
+349 experiments in 2022 and 92 of 274 in 2023. We repeat evaluation
+after removing days touching any such group. The resulting estimates
+concern a schedule with constant within-event rates, not an independent
+sample of metered transition shapes.
+
+The earlier 103 days fix the training peak (6.395 kg/h) and maximum
+cell change (6.062 kg/h). We evaluate on all 78 interior days of the
+later campaign, and separately on 27 count-consistent days. The
+later peak of listed coincident rates is 26.376 kg/h. Shifting each
+listed rate by its archived uncertainty in the same direction with a
+zero floor gives a 1,851--2,134 kg scenario range around 1,987 kg
+over those 78 days. No confidence level is assigned to that range.
