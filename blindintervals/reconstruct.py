@@ -1,8 +1,11 @@
-"""Regenerate both extremal curves from one frozen set of observations."""
+"""Check or regenerate sharp bounds and histories from fixed observations."""
 import argparse
 import json
 from pathlib import Path
-from .certificates import Linear, Steps, lipschitz, windows, number
+from tempfile import NamedTemporaryFile
+
+from .certificates import Linear, lipschitz, windows
+from .witnesses import audit, decode, validate_case, verify
 
 
 def packed(trace):
@@ -15,9 +18,8 @@ def packed(trace):
 
 
 def solve(case):
+    validate_case(case)
     if "slope" in case:
-        if case.get("windows"):
-            raise ValueError("window mass and slope require a different solver")
         bounds = lipschitz(case["hours"], case["points"], case["slope"], case.get("cap"))
     else:
         bounds = windows(case["hours"], case.get("windows", []),
@@ -29,61 +31,49 @@ def solve(case):
     return answer
 
 
-def verify(case, item):
-    """Read a serialized rate as an independent piecewise trace and audit it."""
-    if "knots" in item:
-        knots = [(number(t), number(y)) for t, y in item["knots"]]
-        trace = Linear(tuple(knots))
-        edges, rates = zip(*knots)
-        if any(abs(y-z) > number(case["slope"])*(b-a)
-               for (a, y), (b, z) in zip(knots, knots[1:])):
-            raise ValueError("rate of change")
-    else:
-        if "slope" in case:
-            raise ValueError("wrong witness family")
-        edges = tuple(map(number, item["edges"]))
-        rates = tuple(map(number, item["rates"]))
-        if len(rates) != len(edges)-1:
-            raise ValueError("bad cell count")
-        trace = Steps(edges, rates, tuple((number(t), number(y)) for t, y in item["overrides"]))
-        if {t for t, _ in trace.overrides} != {number(p[0]) for p in case["points"]}:
-            raise ValueError("wrong point overrides")
-        rates = rates + tuple(y for _, y in trace.overrides)
-    if (edges[0] != 0 or edges[-1] != number(case["hours"]) or
-            any(b <= a for a, b in zip(edges, edges[1:]))):
-        raise ValueError("time grid")
-    if min(rates) < 0 or (case.get("cap") is not None and max(rates) > number(case["cap"])):
-        raise ValueError("rate outside limits")
-    for t, a, b in case["points"]:
-        r = trace.at(t)
-        if r < number(a) or (b is not None and r > number(b)):
-            raise ValueError(f"observation at {t}")
-    for s, t, a, b in case.get("windows", []):
-        m = trace.mass(s, t)
-        if m < number(a) or (b is not None and m > number(b)):
-            raise ValueError("window mass")
-    if trace.total != number(item["kg"]):
-        raise ValueError("mass")
-    return trace.total
-
-
-def generate(src, dst):
-    cases = json.loads(Path(src).read_text(), parse_float=str)
-    answers = {k: solve(v) for k, v in cases.items()}
-    out = Path(dst)
+def _publish(out, data):
+    """Only expose a complete verified file. An identical rerun is harmless."""
     out.parent.mkdir(exist_ok=True, parents=True)
-    out.write_text(json.dumps(answers, indent=2, default=str, sort_keys=True)+"\n")
-    for k, traces in json.loads(out.read_text()).items():
-        totals = {side: (None if h is None else str(verify(cases[k], h)))
-                  for side, h in traces.items()}
-        if "target" in cases[k] and number(totals["target"]) != number(cases[k]["target"]):
-            raise ValueError("requested mass")
-        print(k, totals)
+    with NamedTemporaryFile(dir=out.parent) as tmp:
+        tmp.write(data)
+        tmp.flush()
+        try:
+            out.hardlink_to(tmp.name)
+        except FileExistsError:
+            if out.read_bytes() != data:
+                raise ValueError(f"{out} already exists with different contents, choose a new path")
+
+
+def generate(src, dst, *, check=False):
+    cases = decode(Path(src).read_text(encoding="utf-8"))
+    out = Path(dst)
+    if check:
+        data = out.read_bytes()
+    else:
+        if not isinstance(cases, dict) or not cases:
+            raise ValueError("expected a nonempty object of named input cases")
+        answers = {}
+        for name, case in cases.items():
+            try:
+                answers[name] = solve(case)
+            except (ValueError, ZeroDivisionError) as exc:
+                raise ValueError(f"{name}: {exc}") from exc
+        data = (json.dumps(answers, indent=2, default=str, sort_keys=True)+"\n").encode()
+    report = audit(cases, decode(data))
+    if not check:
+        _publish(out, data)
+    for name, totals in report.items():
+        print(name, totals)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("src", nargs="?", default="examples.json")
-    parser.add_argument("dst", nargs="?", default="results/histories.json")
+    parser.add_argument("--check", action="store_true",
+                        help="prove the supplied histories without solving or writing files")
+    parser.add_argument("src", nargs="?", default="examples.json", help="input cases")
+    parser.add_argument("dst", nargs="?", default="results/histories.json", help="histories JSON")
     args = parser.parse_args()
-    generate(args.src, args.dst)
+    try:
+        generate(args.src, args.dst, check=args.check)
+    except (ValueError, OSError) as exc:
+        parser.error(str(exc))

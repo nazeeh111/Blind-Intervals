@@ -27,23 +27,32 @@ time-averaged rate instead determines mass over its known exposure.
 [Theorem 1](paper/theory.tex) handles overlapping exposures exactly.
 The assumed limits in this example are illustrative.
 
-## Reconstruct the extremal histories
+## Check and reconstruct the extremal histories
 
 From this directory with Python 3.11 or later, no package installation is
 needed for the exact solver.
 
 ```sh
+python3 -m blindintervals.reconstruct --check examples.json results/histories.json
 python3 -m blindintervals.reconstruct examples.json work/replay.json
 cmp results/histories.json work/replay.json
 python3 -m unittest discover -s tests -p 'test_certificates.py'
 ```
+
+The first command reads the observations and the proposed histories. It
+[checks each claim](docs/results.md#how-to-check-a-history) without calling
+the solver. For `slope_only` it should certify `119/8` kg at the lower
+endpoint, `435/8` kg at the upper endpoint and the requested `36` kg.
+The second command solves the examples, checks the exported values and
+writes a new file. Repeating the same export is safe. Choose a fresh path
+if you change the input.
 
 [Input cases](examples.json) use `[time, low, high]` point bands in hours
 and kg/h. Exposure bands `[start, end, low_mass, high_mass]` use kg.
 Numbers can be decimals or rational strings. Set an upper entry to
 `null` for no finite upper value. [Output witnesses](results/histories.json)
 are piecewise linear knots or cell rates with explicit point overrides.
-An absent upper witness means unbounded mass. Inconsistency raises
+An explicit `"upper": null` means unbounded mass. Inconsistency raises
 `Infeasible`. Point bands plus a slope and window masses without a slope
 are separate solver families. Joint exposure and continuous-slope inversion
 is outside this implementation.
@@ -86,7 +95,7 @@ make figures paper
   numerical solvers against exhaustive small problems and tests policy
   causality. The archive integration tests run when the local inputs exist.
 - `make synthetic` writes only to `work/synthetic`. No network or archive
-  is needed. `make check` checks the shipped aggregates offline.
+  is needed. `make check` checks the shipped witnesses and aggregates offline.
 - `make fetch` retrieves pinned public measurements into ignored
   `work/raw`. GitHub blob IDs and Stanford SHA-256 hashes must match.
   `make fetch-github FETCH_FLAGS=--github-cli` is an alternative for the

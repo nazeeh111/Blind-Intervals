@@ -7,6 +7,7 @@ import unittest
 
 from blindintervals.certificates import Infeasible, geometry, lipschitz, windows
 from blindintervals.reconstruct import solve, verify
+from blindintervals.witnesses import audit
 
 
 class Certificates(unittest.TestCase):
@@ -85,6 +86,8 @@ class Certificates(unittest.TestCase):
             pts = [(t, y[t]-rng.randrange(4), y[t]+rng.randrange(4))
                    for t in rng.choices(range(T+1), k=7)]
             result = lipschitz(T, pts, L, cap)
+            case = dict(hours=T, points=pts, slope=L, cap=cap)
+            audit({'random': case}, {'random': solve(case)})
             for t in {F(i, 3) for i in range(3*T+1)} | {
                     k[0] for h in (result.lower, result.upper) for k in h.knots}:
                 self.assertEqual(result.lower.at(t), max([0]+[a-L*abs(t-s) for s,a,b in pts]))
@@ -105,6 +108,8 @@ class Certificates(unittest.TestCase):
                      if all(lo <= sum(v[a:b]) <= hi for a,b,lo,hi in obs)]
             if brute:
                 bds = windows(4, obs, cap=3)
+                case = dict(hours=4, points=[], windows=obs, cap=3)
+                audit({'cells': case}, {'cells': solve(case)})
                 self.assertEqual(bds.totals, (min(brute), max(brute)))
                 for w in [bds.lower, bds.upper, bds.witness(F(sum(bds.totals),2))]:
                     self.assertTrue(all(l <= w.mass(a,b) <= h for a,b,l,h in obs))
