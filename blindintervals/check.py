@@ -5,6 +5,10 @@ import json
 import math
 from pathlib import Path
 
+from .witnesses import audit, decode
+
+EXAMPLES = Path(__file__).resolve().parents[1] / "examples.json"
+
 TABLES=("policy","stress","mask","paired","widths","frontier")
 JSON_FILES=("histories","assumptions","references","events","channels","stanford")
 
@@ -27,19 +31,25 @@ def same(x,y):
         return False
 
 
-def data(folder):
+def data(folder, cases):
     records={}
     for name in TABLES:
         with (folder/(name+".csv")).open(newline="") as f:
             records[name]=list(csv.DictReader(f))
         require(records[name],f"no rows in {name}")
     for name in JSON_FILES:
-        records[name]=json.loads((folder/(name+".json")).read_text())
+        text = (folder/(name+".json")).read_text(encoding="utf-8")
+        if name == "histories":
+            records[name] = decode(text)
+            audit(cases, records[name])
+        else:
+            records[name] = json.loads(text)
     return records
 
 
-def check(folder,against=None):
-    book=data(folder)
+def check(folder,against=None,cases=EXAMPLES):
+    inputs = decode(cases.read_bytes())
+    book=data(folder, inputs)
     for k in ("policy","stress","mask"):
         for r in book[k]:
             n=int(r["n"])
@@ -77,14 +87,16 @@ def check(folder,against=None):
         evt=book["events"][k]
         require(sum(evt["counts"].values())==evt["attempt_rows"],"archive denominator")
     if against:
-        other=data(against)
+        other=data(against, inputs)
         for k,records in book.items():
-            if not same(records,other[k]):
+            matches = records == other[k] if k == "histories" else same(records, other[k])
+            if not matches:
                 if isinstance(records,list):
                     for i,(a,b) in enumerate(zip(records,other[k])):
                         if not same(a,b):
                             raise ValueError(f"drift in {k} row {i+1}: {a} vs {b}")
                 raise ValueError(f"drift in {k}")
+    print("Certified", len(inputs), "exact cases in histories.json")
     print("Checked",", ".join(f"{len(book[k])} {k} rows" for k in TABLES))
     if against:
         print("All 12 result files agree with",against)
@@ -94,5 +106,10 @@ if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("folder",type=Path,nargs="?",default=Path("results"))
     p.add_argument("--against",type=Path)
+    p.add_argument("--cases", type=Path, default=EXAMPLES,
+                   help="case definitions for histories.json (default: shipped examples)")
     o=p.parse_args()
-    check(o.folder,o.against)
+    try:
+        check(o.folder, o.against, o.cases)
+    except (ValueError, OSError, KeyError, TypeError) as exc:
+        p.error(str(exc))

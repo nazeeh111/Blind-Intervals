@@ -20,6 +20,44 @@ have different time scales. Do not compare their numerical widths directly.
 | [references.json](../results/references.json) | Reference eligibility and uncertainty, plus schedule reconciliation, event- and bin-level transfer tests and the fully restricted METEC sensitivity. |
 | [stanford.json](../results/stanford.json) | Version 17 schema audit, four scene-level comparisons and time-support checks. |
 
+## How to check a history
+
+Keep the input file you trust separate from the proposed results. To review
+a set from a colleague, replace the paths in this read-only command.
+
+```sh
+python3 -m blindintervals.reconstruct --check examples.json results/histories.json
+```
+
+Each input needs `lower`, `upper` and, when requested, `target`. A failure
+exits with status 2 and identifies the affected case and claim when known.
+Passing means the supplied restrictions imply the stated endpoints. It does
+not establish that the restrictions describe a real emitter.
+
+1. **Feasibility.** Check time support, the nonnegative rate, every band,
+   any peak and slope limits, and the exact integral of each witness.
+   Repeated readings share one point override in a step history. Overrides
+   do not add area. An intermediate witness must reach the requested mass.
+2. **Sharpness under a slope bound.** Split the linear trace at observation
+   times. On every piece, both ends must touch the same bounding cone or
+   the same constant limit. Both functions are affine on that piece, so
+   the entire segment attains the bound. An upper limit is absent only
+   when neither the peak nor any point supplies a finite upper bound.
+3. **Sharpness with exposures.** A binding upper mass on an interval gives
+   a forward edge between its endpoints. A binding lower mass gives a
+   backward edge. Include nonnegativity and any peak on each cell. A
+   path from start to finish sums to an attained upper bound because
+   intermediate cumulative masses cancel. Reverse the direction for a
+   lower bound. If no forward path exists even using *all* finite
+   constraints, an uncovered cell can carry arbitrarily much extra mass.
+
+These are the [study's exact arguments](../paper/theory.tex) applied to
+the submitted curves. The [verifier](../blindintervals/witnesses.py)
+accepts other optimal partitions without rerunning the solver. The
+`--against` study comparison additionally requires matching history
+records. Use `--cases path/to/inputs.json` with `blindintervals.check`
+when auditing an aggregate directory generated with other cases.
+
 ## Denominators and confidence
 
 For every row, `excluded = empty + below_truth + above_truth`. A finite
