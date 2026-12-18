@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this software or its results, please cite the paper below."
+title: "Blind-Intervals"
+type: software
+authors:
+  - family-names: "Abdul-Hadi"
+    given-names: "Nazeeh"
+    orcid: "https://orcid.org/0009-0002-8713-2577"
+repository-code: "https://github.com/nazeeh111/Blind-Intervals"
+keywords:
+  - methane emissions
+  - remote sensing
+  - uncertainty quantification
+  - interval arithmetic
+preferred-citation:
+  type: article
+  title: "Sharp bounds on cumulative methane emissions between remote observations"
+  authors:
+    - family-names: "Abdul-Hadi"
+      given-names: "Nazeeh"
+      orcid: "https://orcid.org/0009-0002-8713-2577"
+  doi: "10.5281/zenodo.25342314"
+  year: 2026
+  publisher:
+    name: "Zenodo"
